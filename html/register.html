@@ -3,71 +3,180 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Register</title>
-
-    <link rel="stylesheet" href="../style/reset.css" />
-    <link rel="stylesheet" href="../style/normalize.css" />
-    <link rel="stylesheet" href="../style/style.css" />
+    <title>Login & Register</title>
+    <link rel="stylesheet" href="../styles/register.css" />
   </head>
-  <body>
-    <header>
-      <h1>
-        <a href="/HTML/login.html">Login</a>
-        <span>|</span>
-        Register
-      </h1>
-    </header>
+  <body class="auth-body">
+    <!-- 1. Прелоадер -->
+    <div id="preloader" class="preloader">
+      <div class="loadingio-spinner-spinner-nq4q5u6dq7r">
+        <div class="ldio-x2uulkbinbj">
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      </div>
+    </div>
 
-    <main>
-      <p id="text1">Enter your email and password to register.</p>
-      <br />
-      <form>
-        <p>
-          <input type="text" id="name" placeholder="Username" />
-        </p>
-        <br />
-        <p>
-          <input
-            type="email"
-            id="email"
-            placeholder="Enter your email address"
-          />
-        </p>
-        <br />
-        <p>
-          <input type="password" id="password" placeholder="Password" />
-        </p>
-        <br />
-        <p>
+    <!-- 2. Модальное окно -->
+    <div class="auth-modal">
+      <button class="close-btn">&times;</button>
+
+      <div class="auth-tabs">
+        <span class="tab-btn" id="login-tab" onclick="switchTab('login')"
+          >Login</span
+        >
+        <span class="divider-line">|</span>
+        <span
+          class="tab-btn active"
+          id="register-tab"
+          onclick="switchTab('register')"
+          >Register</span
+        >
+      </div>
+
+      <p class="auth-subtitle" id="auth-subtitle">
+        Enter your email and password to register.
+      </p>
+
+      <form class="auth-form" id="auth-form">
+        <div class="input-group" id="username-field">
+          <input type="text" placeholder="Username" required />
+        </div>
+
+        <div class="input-group">
+          <input type="email" placeholder="Enter your email address" required />
+        </div>
+
+        <div class="input-group password-group">
           <input
             type="password"
-            id="confirmpassword"
-            placeholder="Confirm Password"
+            id="password-input"
+            placeholder="Password"
+            required
           />
-        </p>
-        <br />
-        <p>
-          <button type="button" id="btn"><b>Register</b></button>
-        </p>
-        <br />
-      </form>
-    </main>
+        </div>
 
-    <hr width="320" />
-    <p id="text2">Or register with</p>
-    <br />
-    <p>
-      <button type="button">
-        <img src="../images/google 1.png" alt="google" />
-        Continue with Google
-      </button>
-    </p>
-    <br />
-    <p>
-      <button type="button">
-        <img src="../images/facebook 1.png" alt="facebook" />
-        Continue with Facebook
-      </button>
-    </p>
+        <div class="input-group" id="confirm-password-field">
+          <input type="password" placeholder="Confirm Password" required />
+        </div>
+
+        <div
+          class="forgot-password"
+          id="forgot-password-link"
+          style="display: none"
+        >
+          <a href="#">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">
+          Register
+        </button>
+      </form>
+
+      <div class="social-divider">
+        <span id="social-text">Or register with</span>
+      </div>
+
+      <div class="social-buttons">
+        <button class="social-btn google-btn">
+          <img
+            src="https://www.svgrepo.com/show/475656/google-color.svg"
+            alt="Google"
+          />
+          <span id="google-text">Continue with Google</span>
+        </button>
+        <button class="social-btn facebook-btn">
+          <img
+            src="https://www.svgrepo.com/show/475647/facebook-color.svg"
+            alt="Facebook"
+          />
+          <span id="facebook-text">Continue with Facebook</span>
+        </button>
+      </div>
+
+      <div class="modal-bottom-border"></div>
+    </div>
+
+    <!-- 3. Скрипты -->
+    <script>
+      function switchTab(type) {
+        const loginTab = document.getElementById("login-tab");
+        const registerTab = document.getElementById("register-tab");
+        const usernameField = document.getElementById("username-field");
+        const confirmPasswordField = document.getElementById(
+          "confirm-password-field",
+        );
+        const forgotPasswordLink = document.getElementById(
+          "forgot-password-link",
+        );
+        const subtitle = document.getElementById("auth-subtitle");
+        const submitBtn = document.getElementById("submit-btn");
+        const socialText = document.getElementById("social-text");
+        const googleText = document.getElementById("google-text");
+        const facebookText = document.getElementById("facebook-text");
+
+        if (type === "login") {
+          loginTab.classList.add("active");
+          registerTab.classList.remove("active");
+
+          usernameField.style.display = "none";
+          confirmPasswordField.style.display = "none";
+          usernameField.querySelector("input").removeAttribute("required");
+          confirmPasswordField
+            .querySelector("input")
+            .removeAttribute("required");
+
+          forgotPasswordLink.style.display = "block";
+          subtitle.textContent = "Enter your username and password to login.";
+          submitBtn.textContent = "Login";
+          socialText.textContent = "Or login with";
+          googleText.textContent = "Login with Google";
+          facebookText.textContent = "Login with Facebook";
+        } else {
+          registerTab.classList.add("active");
+          loginTab.classList.remove("active");
+
+          usernameField.style.display = "block";
+          confirmPasswordField.style.display = "block";
+          usernameField.querySelector("input").setAttribute("required", "true");
+          confirmPasswordField
+            .querySelector("input")
+            .setAttribute("required", "true");
+
+          forgotPasswordLink.style.display = "none";
+          subtitle.textContent = "Enter your email and password to register.";
+          submitBtn.textContent = "Register";
+          socialText.textContent = "Or register with";
+          googleText.textContent = "Continue with Google";
+          facebookText.textContent = "Continue with Facebook";
+        }
+      }
+
+      function togglePasswordVisibility() {
+        const passwordInput = document.getElementById("password-input");
+        if (passwordInput.type === "password") {
+          passwordInput.type = "text";
+        } else {
+          passwordInput.type = "password";
+        }
+      }
+
+      window.addEventListener("load", function () {
+        const preloader = document.getElementById("preloader");
+        setTimeout(function () {
+          preloader.classList.add("hidden");
+        }, 500);
+      });
+    </script>
   </body>
 </html>
