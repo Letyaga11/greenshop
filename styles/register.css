@@ -136,7 +136,13 @@
   text-align: center;
   margin: 30px 0 20px;
 }
+*, *::before, *::after {
+  box-sizing: border-border-box;
+}
 
+body {
+  overflow-x: hidden;
+}
 .social-divider::before {
   content: '';
   position: absolute;
@@ -266,4 +272,9 @@
   transform: translateZ(0) scale(1);
   backface-visibility: hidden;
   transform-origin: 0 0;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }

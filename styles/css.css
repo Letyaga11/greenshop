@@ -7,7 +7,7 @@
   --text-main: #3d3d3d;
   --text-muted: #727272;
   --border-color: #e5e5e5;
-  --font-family: 'Poppins', sans-serif;
+ 
 }
 
 * {
@@ -999,4 +999,16 @@ input[type="submit"]:active,
 
 .product-actions button:hover img {
   filter: brightness(0) invert(1);
+}
+*, *::before, *::after {
+  box-sizing: border-border-box;
+}
+
+body {
+  overflow-x: hidden;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
